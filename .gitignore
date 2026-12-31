@@ -1,0 +1,3 @@
+*.so
+selftest
+test/valid_bz2.h
