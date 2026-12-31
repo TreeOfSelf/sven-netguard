@@ -65,6 +65,8 @@ make check SVEN=/path/to/SvenCoop
 
 ## Install
 
+Download `netguard.so` from the releases page, or build it as above. The release binary needs glibc 2.34 or newer (Debian 12, Ubuntu 22.04 or later). On older systems, build it yourself.
+
 ```
 LD_PRELOAD=/path/to/netguard.so ./svends_run -console -port 27015 +map osprey
 ```
@@ -78,4 +80,8 @@ Blocked attempts are logged as `netguard: blocked ...`, at most once per second.
 ## Limits
 
 - Only the 32-bit Linux engine `engine_i686.so` with SHA-256 `ce7f5a36f7de11bfbe89707180ae4984e2de5a7b047c962c3ae1fc3e93354e3d` has been tested.
-- This covers the fragment, upload and voice paths. It is not a full audit of the engine.
+- This is not a full audit. The code was read by hand from the disassembly, not fuzzed.
+
+Read, with no further problems found: packet receive and queueing, split packets (the server refuses them), the `connect` and `rcon` handlers, and the checks on string, resource list, file consistency and movement messages.
+
+Not reviewed: the game library (`server.so`), including its server query replies, the Steam libraries, and the delta decoder internals.
