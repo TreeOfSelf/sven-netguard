@@ -85,3 +85,7 @@ Blocked attempts are logged as `netguard: blocked ...`, at most once per second.
 Read, with no further problems found: packet receive and queueing, split packets (the server refuses them), the `connect` and `rcon` handlers, and the checks on string, resource list, file consistency and movement messages.
 
 Not reviewed: the game library (`server.so`), including its server query replies, the Steam libraries, and the delta decoder internals.
+
+## License
+
+CC0 1.0, public domain. See `LICENSE`.
